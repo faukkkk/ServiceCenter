@@ -22,30 +22,274 @@
                    Margin="10" Foreground="#2D6CDF"/>
 
         <TabControl Margin="10">
+
             <TabItem Header="Заказы">
-                <TextBlock Text="Раздел «Заказы»"
-                           HorizontalAlignment="Center" VerticalAlignment="Center"
-                           Foreground="Gray"/>
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="Клиент:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <ComboBox Width="180"
+                                  ItemsSource="{Binding Orders.Clients}"
+                                  SelectedItem="{Binding Orders.NewOrderClient, Mode=TwoWay}"
+                                  DisplayMemberPath="FullName"/>
+
+                        <TextBlock Text="Мастер:" VerticalAlignment="Center" Margin="10,0,5,0"/>
+                        <ComboBox Width="180"
+                                  ItemsSource="{Binding Orders.Masters}"
+                                  SelectedItem="{Binding Orders.NewOrderMaster, Mode=TwoWay}"
+                                  DisplayMemberPath="FullName"/>
+
+                        <TextBlock Text="Тип:" VerticalAlignment="Center" Margin="10,0,5,0"/>
+                        <TextBox Width="130"
+                                 Text="{Binding Orders.NewDeviceType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,0,10,0"/>
+
+                        <TextBlock Text="Модель:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <TextBox Width="130"
+                                 Text="{Binding Orders.NewDeviceModel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,0,10,0"/>
+
+                        <TextBlock Text="S/N:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <TextBox Width="120"
+                                 Text="{Binding Orders.NewDeviceSerial, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="Неисправность:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <TextBox Width="500"
+                                 Text="{Binding Orders.NewDescription, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        <Button Content="Добавить заказ"
+                                Command="{Binding Orders.AddOrderCommand}"
+                                Margin="10,0,0,0" Padding="10,5"/>
+                    </StackPanel>
+
+                    <ListBox Grid.Row="2"
+                             ItemsSource="{Binding Orders.Orders}"
+                             SelectedItem="{Binding Orders.SelectedOrder, Mode=TwoWay}"
+                             BorderBrush="#DDD">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="8" BorderBrush="#EEE" BorderThickness="0,0,0,1">
+                                    <StackPanel>
+                                        <TextBlock FontWeight="Bold">
+                                            <Run Text="Заказ №"/>
+                                            <Run Text="{Binding Id}"/>
+                                            <Run Text=" — "/>
+                                            <Run Text="{Binding Description}"/>
+                                        </TextBlock>
+                                        <TextBlock>
+                                            <Run Text="Статус: "/>
+                                            <Run Text="{Binding Status}"/>
+                                        </TextBlock>
+                                        <TextBlock>
+                                            <Run Text="Мастер ID: "/>
+                                            <Run Text="{Binding MasterId}"/>
+                                            <Run Text=" | Устройство ID: "/>
+                                            <Run Text="{Binding DeviceId}"/>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Content="Обновить" Command="{Binding Orders.RefreshCommand}" Margin="0,0,5,0"/>
+                        <Button Content="Удалить" Command="{Binding Orders.DeleteOrderCommand}" Margin="0,0,5,0"/>
+                        <Button Content="Отметить «Готов» (SMS)"
+                                Command="{Binding Orders.SetStatusCommand}" Margin="0,0,5,0"/>
+                        <Button Content="Печать квитанции"
+                                Command="{Binding Orders.PrintReceiptCommand}" Margin="0,0,5,0"/>
+                        <Button Content="Печать акта"
+                                Command="{Binding Orders.PrintActCommand}"/>
+                    </StackPanel>
+                </Grid>
             </TabItem>
+
             <TabItem Header="Клиенты">
-                <TextBlock Text="Раздел «Клиенты»"
-                           HorizontalAlignment="Center" VerticalAlignment="Center"
-                           Foreground="Gray"/>
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="ФИО:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <TextBox Width="200"
+                                 Text="{Binding Clients.FullName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBlock Text="Телефон:" VerticalAlignment="Center" Margin="10,0,5,0"/>
+                        <TextBox Width="150"
+                                 Text="{Binding Clients.Phone, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBlock Text="Адрес:" VerticalAlignment="Center" Margin="10,0,5,0"/>
+                        <TextBox Width="250"
+                                 Text="{Binding Clients.Address, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        <Button Content="Добавить"
+                                Command="{Binding Clients.AddCommand}"
+                                Margin="10,0,0,0" Padding="10,5"/>
+                    </StackPanel>
+
+                    <ListBox Grid.Row="1"
+                             ItemsSource="{Binding Clients.Clients}"
+                             SelectedItem="{Binding Clients.SelectedClient, Mode=TwoWay}"
+                             BorderBrush="#DDD">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="8" BorderBrush="#EEE" BorderThickness="0,0,0,1">
+                                    <StackPanel>
+                                        <TextBlock FontWeight="Bold" Text="{Binding FullName}"/>
+                                        <TextBlock Text="{Binding Phone}" Foreground="#555"/>
+                                        <TextBlock Text="{Binding Address}" Foreground="#888" FontSize="11"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Content="Обновить" Command="{Binding Clients.RefreshCommand}"/>
+                        <Button Content="Удалить" Command="{Binding Clients.DeleteCommand}"/>
+                    </StackPanel>
+                </Grid>
             </TabItem>
+
             <TabItem Header="Мастера">
-                <TextBlock Text="Раздел «Мастера»"
-                           HorizontalAlignment="Center" VerticalAlignment="Center"
-                           Foreground="Gray"/>
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="ФИО:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <TextBox Width="200"
+                                 Text="{Binding Masters.FullName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBlock Text="Специализация:" VerticalAlignment="Center" Margin="10,0,5,0"/>
+                        <TextBox Width="200"
+                                 Text="{Binding Masters.Specialization, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBlock Text="Телефон:" VerticalAlignment="Center" Margin="10,0,5,0"/>
+                        <TextBox Width="150"
+                                 Text="{Binding Masters.Phone, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        <Button Content="Добавить"
+                                Command="{Binding Masters.AddCommand}"
+                                Margin="10,0,0,0" Padding="10,5"/>
+                    </StackPanel>
+
+                    <ListBox Grid.Row="1"
+                             ItemsSource="{Binding Masters.Masters}"
+                             SelectedItem="{Binding Masters.SelectedMaster, Mode=TwoWay}"
+                             BorderBrush="#DDD">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="8" BorderBrush="#EEE" BorderThickness="0,0,0,1">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock FontWeight="Bold" Text="{Binding FullName}" Width="200"/>
+                                        <TextBlock Text="{Binding Specialization}" Width="200" Foreground="#555"/>
+                                        <TextBlock Text="{Binding Phone}" Foreground="#888"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Content="Удалить" Command="{Binding Masters.DeleteCommand}"/>
+                    </StackPanel>
+                </Grid>
             </TabItem>
+
+
             <TabItem Header="Склад">
-                <TextBlock Text="Раздел «Склад»"
-                           HorizontalAlignment="Center" VerticalAlignment="Center"
-                           Foreground="Gray"/>
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="Наименование:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <TextBox Width="200"
+                                 Text="{Binding Warehouse.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBlock Text="Артикул:" VerticalAlignment="Center" Margin="10,0,5,0"/>
+                        <TextBox Width="120"
+                                 Text="{Binding Warehouse.Article, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBlock Text="Кол-во:" VerticalAlignment="Center" Margin="10,0,5,0"/>
+                        <TextBox Width="60"
+                                 Text="{Binding Warehouse.Quantity, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBlock Text="Цена:" VerticalAlignment="Center" Margin="10,0,5,0"/>
+                        <TextBox Width="80"
+                                 Text="{Binding Warehouse.Price, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        <Button Content="Добавить"
+                                Command="{Binding Warehouse.AddCommand}"
+                                Margin="10,0,0,0" Padding="10,5"/>
+                    </StackPanel>
+
+                    <ListBox Grid.Row="1"
+                             ItemsSource="{Binding Warehouse.Parts}"
+                             SelectedItem="{Binding Warehouse.SelectedPart, Mode=TwoWay}"
+                             BorderBrush="#DDD">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="8" BorderBrush="#EEE" BorderThickness="0,0,0,1">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="200"/>
+                                            <ColumnDefinition Width="100"/>
+                                            <ColumnDefinition Width="100"/>
+                                            <ColumnDefinition Width="100"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" FontWeight="Bold" Text="{Binding Name}"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Article}" Foreground="#555"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding Quantity}"/>
+                                        <TextBlock Grid.Column="3" Text="{Binding Price, StringFormat='{}{0:F2} ₽'}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Content="Удалить" Command="{Binding Warehouse.DeleteCommand}"/>
+                    </StackPanel>
+                </Grid>
             </TabItem>
+
             <TabItem Header="SMS">
-                <TextBlock Text="Раздел «SMS-журнал»"
-                           HorizontalAlignment="Center" VerticalAlignment="Center"
-                           Foreground="Gray"/>
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <ListBox Grid.Row="0"
+                             ItemsSource="{Binding Sms.Messages}"
+                             BorderBrush="#DDD">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="8" BorderBrush="#EEE" BorderThickness="0,0,0,1">
+                                    <StackPanel>
+                                        <TextBlock FontWeight="Bold" Text="{Binding Phone}"/>
+                                        <TextBlock Text="{Binding Text}" Foreground="#333"/>
+                                        <TextBlock Text="{Binding SentAt, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}"
+                                                   Foreground="#888" FontSize="11"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Content="Обновить журнал SMS" Command="{Binding Sms.RefreshCommand}"/>
+                    </StackPanel>
+                </Grid>
             </TabItem>
         </TabControl>
     </DockPanel>
