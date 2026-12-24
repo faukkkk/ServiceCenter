@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="ServiceCenter.Tests/ServiceCenter.Tests.csproj" Id="a9b2a11c-b374-4e3a-8029-5eeec293f9c5" />
   <Project Path="WpfApp1/ServiceCenter.csproj" />
 </Solution>
